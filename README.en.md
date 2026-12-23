@@ -112,7 +112,7 @@ As of 2026-06-28, systematic security features are rare among Godot MCP solution
 - **GDScript injection defense** — dangerous-API pattern scanning + string-concatenation bypass detection
 - **Confirm tokens for dangerous ops** — node deletion etc. require explicit confirmation
 - **Output anti-forgery** — random per-execution marker prevents GDScript from forging MCP output
-- **Local-only** — no remote exposure, no third-party data upload (note: update-checker queries npm registry on startup, see "Anonymous Telemetry" below)
+- **Local-first** — no remote exposure; optional integrations such as Meshy send only their requested inputs (the update checker also queries the npm registry on startup)
 
 <details>
 <summary><b>⚠️ Honest boundaries (read before relying on this)</b></summary>
@@ -124,6 +124,12 @@ The above is a **mistake-prevention layer**, not an unbreakable security boundar
 - This tool is **for local trusted environments only**; no remote attestation or encryption.
 
 </details>
+
+### Optional Meshy text/image-to-GLB tool
+
+Set your own `MESHY_API_KEY` in the MCP server environment and restart it. Activate the `meshy` group with `manage_tools activate meshy`, or use `GODOT_MCP_PROFILE=full`. Without a key, the tool isn't registered. Call `meshy` with `action: "generate"`, an unused project-local `export_path` such as `res://assets/rock.glb`, and either a `prompt` or a public HTTPS `image_url`. Meshy receives the prompt or image URL, not your project files, and generation uses [Meshy API credits](https://docs.meshy.ai/api/pricing.md).
+
+Geometry uses `latest` by default. For a textured model, set `should_texture: true`. The default texture model is `meshy-7` (texture only); you can also select `meshy-n1` or `meshy-6-lite`. After the server's write confirmation, the tool waits for the download (240-second default; adjust `timeout` and your MCP client's timeout if needed) and verifies the Godot import. If auto-import is disabled or fails, use the returned GLB path to import manually without paying to regenerate it.
 
 ## Anonymous Telemetry (off by default)
 

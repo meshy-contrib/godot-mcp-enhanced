@@ -10,12 +10,12 @@ import {
 
 describe('tool-registry groups and profiles', () => {
   describe('TOOL_GROUPS', () => {
-    it('should define 23 tool groups', () => {
+    it('should define 24 tool groups', () => {
       // v0.18.0: recording→runtime, ik→animation removed as independent groups
       // blender 加入 TOOL_GROUPS（Task 4 注册接线）
       // self-update Task 4: selfupdate 组加入 TOOL_GROUPS
       // 2026-08-19 分发批: resources 组加入(uid + translation)
-      expect(Object.keys(TOOL_GROUPS)).toHaveLength(23);
+      expect(Object.keys(TOOL_GROUPS)).toHaveLength(24);
     });
 
     it('should have each group contain valid tool names as non-empty string arrays', () => {
@@ -85,8 +85,8 @@ describe('tool-registry groups and profiles', () => {
       expect(PROFILES.basic).toBeDefined();  // G7: basic = 默认 profile(BREAKING from full)
     });
 
-    it('should have full profile include all 23 groups', () => {
-      expect(PROFILES.full).toHaveLength(23);
+    it('should have full profile include all 24 groups', () => {
+      expect(PROFILES.full).toHaveLength(24);
     });
 
     it('should have minimal profile only include core', () => {

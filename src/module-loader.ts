@@ -64,6 +64,7 @@ import * as dataImport from './tools/data-import.js';
 import * as getContext from './tools/get-context.js';
 import * as asset from './tools/asset/asset-ops.js';
 import * as blender from './tools/blender.js';
+import * as meshy from './tools/meshy.js';
 import * as selfUpdate from './tools/self-update.js';
 import * as testing from './tools/testing.js';
 import * as debug from './tools/debug.js';  // CMP-3 (2026-08-08): debug 组 Phase 1 断点管理
@@ -113,6 +114,7 @@ const ALL_MODULES: ToolModule[] = [
   getContext,
   asset,
   blender,
+  meshy,
   selfUpdate,
   testing,
   debug,
@@ -284,6 +286,7 @@ export function registerAllModules(): void {
   if (registered) return;
   registered = true;
   for (const mod of ALL_MODULES) {
+    if (mod === meshy && !meshy.isEnabled()) continue;
     const originalGetDefs = mod.getToolDefinitions;
     const wrappedMod = {
       ...mod,

@@ -194,6 +194,7 @@ export const TOOL_GROUPS: Record<string, ToolGroupDef> = {
   // game_design → validation (validate_gdd/chain_verify)
   // templates → project (list/apply)
   blender:     { description: 'Blender 建模', tools: ['blender'], requires: [] },
+  meshy:       { description: 'Meshy 生成 3D 模型（需 API Key）', tools: ['meshy'], requires: [] },
   multi_instance: { description: '多实例', tools: ['godot_list_instances', 'godot_select_instance'], requires: [] },
   asset: { description: '资源操作（asset-forge）', tools: ['asset'], requires: ['editor'] },
   debug: { description: '调试器（断点管理 + DAP 协议调试）', tools: ['debug', 'dap'], requires: ['editor'] },

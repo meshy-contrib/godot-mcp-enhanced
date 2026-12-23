@@ -558,12 +558,19 @@ read_scene / read_script → 理解结构 → write_script / edit_script
 | `testing` | 测试结果管理(results_get,editor 模式) |
 | `asset` | 3D 资产铺设:create/path(多点串联)/batch/undo/save(运行时,不持久化) |
 | `blender` | `execute_bpy` Blender Python 建模 → 导出 glb → 导入 Godot(危险 API 扫描,网络默认禁) |
+| `meshy`（可选） | `generate` 通过 Meshy 从文字或公开图片生成 GLB，再导入 Godot |
 | `csv_to_resources` | CSV 批量实例化 Resource 并导出 .tres(调参表工作流) |
 | `cpp` | `scaffold_gdextension` 生成可编译的 godot-cpp GDExtension 工程骨架 |
 | `android` | 设备发现/构建安装启动/logcat(Android 开发闭环) |
 | `manage_tools` | 工具组管理:list_groups(含 per-profile 价格)/activate/deactivate/动态发现 |
 | `self_update` | 自更新(符号链接校验 + 版本预检) |
 | `load_skill` | 从本地知识库检索 Godot 开发 SKILL |
+
+#### Meshy 模型生成（可选）
+
+从 MCP 服务进程的环境变量提供自己的 `MESHY_API_KEY`，重启服务，再运行 `manage_tools activate meshy` 或使用 `GODOT_MCP_PROFILE=full`。没有密钥就不会注册此工具。调用 `meshy` 时传入 `action: "generate"`、一个未被占用的项目内 `export_path`（如 `res://assets/rock.glb`），以及 `prompt` 或公开的 HTTPS `image_url`（二选一）。只发送提示词或图片 URL，不上传项目文件；生成会消耗 [Meshy API 积分](https://docs.meshy.ai/api/pricing.md)。
+
+几何模型默认使用 `latest`（当前标准模型）。默认仅生成网格；设置 `should_texture: true` 可添加纹理，纹理模型默认 `meshy-7`，也可选 `meshy-n1` 或 `meshy-6-lite`。`meshy-7` 仅用于纹理，并非几何选项。按服务返回的提示完成写操作确认后，调用会等待生成和下载完成，默认允许 240 秒（可调整 `timeout` 和客户端的工具超时）。若自动导入关闭或没有生成 Godot 导入产物，结果会返回已保存的 GLB 路径，请在 Godot 中手动导入；无需再次生成。
 
 ## MCP 资源（Resources）
 
